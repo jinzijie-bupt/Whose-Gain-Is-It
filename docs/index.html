@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whose Gain Is It? Separating Protocol from Method in Video Temporal Grounding</title>
+<meta name="description" content="How video timing, input order, parsers and wording affect reported gains in temporal grounding.">
+<meta name="author" content="Zijie Jin, Shuai Zhao, Haoran Tao, Chaomin Huang">
+<meta name="theme-color" content="#0b1426">
+<link rel="canonical" href="https://jinzijie-bupt.github.io/Whose-Gain-Is-It/">
+<meta property="og:title" content="Whose Gain Is It? Separating Protocol from Method in Video Temporal Grounding">
+<meta property="og:image" content="https://jinzijie-bupt.github.io/Whose-Gain-Is-It/static/images/teaser.png">
+<link rel="stylesheet" href="static/css/style.css">
+<script>(function(d){var r=d.documentElement;r.className+=" js";try{var q=location.search;if(/[?&]motion=off/.test(q)||(!/[?&]motion=on/.test(q)&&window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))r.className+=" rm";}catch(e){}})(document);</script>
+<script defer src="static/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#abstract">Skip to the abstract</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<nav class="topnav" id="topnav" aria-label="Sections"><div class="in">
+<a class="brand" href="#top">Whose Gain Is It?</a><a href="#abstract">Abstract</a><a href="#findings">Findings</a><a href="#procedure">Reporting</a><a href="#models">Models</a><a href="#bibtex-sec">Cite</a>
+</div></nav>
+<div class="dz"><header class="hero" id="top"><div class="hero-inner">
+<div class="hero-text"><h1>Whose <span class="grad">Gain</span> Is It?</h1>
+<p class="sub">Separating Protocol from Method in Video Temporal Grounding</p>
+<p class="tagline">How much of a model’s gain comes from the way we evaluate it?</p>
+<p class="authors"><a href="https://jinzijie-bupt.github.io/">Zijie Jin</a><sup>1</sup>, Shuai Zhao<sup>1,†</sup>, Haoran Tao<sup>2</sup>, Chaomin Huang<sup>3</sup></p><p class="aff"><span><sup>1</sup>Beijing University of Posts and Telecommunications</span> <span><sup>2</sup>University of the Chinese Academy of Sciences</span> <span><sup>3</sup>Peking University</span> <span><sup>†</sup>Corresponding author</span></p>
+<ul class="links"><li><a href="#abstract"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 176H96a8 8 0 0 1 0-16h64a8 8 0 0 1 0 16m0-32H96a8 8 0 0 1 0-16h64a8 8 0 0 1 0 16m-8-56V44l44 44Z"/></svg>Paper</a></li><li><a href="https://github.com/jinzijie-bupt/Whose-Gain-Is-It"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12c0 5.303 3.438 9.8 8.205 11.385c.6.113.82-.258.82-.577c0-.285-.01-1.04-.015-2.04c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729c1.205.084 1.838 1.236 1.838 1.236c1.07 1.835 2.809 1.305 3.495.998c.108-.776.417-1.305.76-1.605c-2.665-.3-5.466-1.332-5.466-5.93c0-1.31.465-2.38 1.235-3.22c-.135-.303-.54-1.523.105-3.176c0 0 1.005-.322 3.3 1.23c.96-.267 1.98-.399 3-.405c1.02.006 2.04.138 3 .405c2.28-1.552 3.285-1.23 3.285-1.23c.645 1.653.24 2.873.12 3.176c.765.84 1.23 1.91 1.23 3.22c0 4.61-2.805 5.625-5.475 5.92c.42.36.81 1.096.81 2.22c0 1.606-.015 2.896-.015 3.286c0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a></li><li><a href="https://huggingface.co/jinzijie-bupt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 1 7v10l11 6 11-6V7zm0 2.5L19.5 8 12 12 4.5 8zM3 10l8 4v6L3 16z"/></svg>Models</a></li><li><a href="https://huggingface.co/datasets/jinzijie-bupt/Whose-Gain-Is-It"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="10" ry="4"/><path d="M2 8q10 6 20 0v5q-10 6-20 0zm0 7q10 6 20 0v4q-10 6-20 0z"/></svg>Data</a></li></ul></div>
+<figure class="card"><button type="button" class="zoom" aria-label="Enlarge Figure 1"><img src="static/images/teaser.png" alt="Figure 1. Both models fall below a blind predictor when video metadata is missing. Putting the query first inflates the apparent gain from 4.8 to 28.8 points."></button><figcaption>Figure 1. Both models fall below a blind predictor when video metadata is missing. Putting the query first inflates the apparent gain from 4.8 to 28.8 points.</figcaption></figure>
+</div></header>
+<div class="dz-body"><ul class="stats"><li class="reveal"><span class="stat"><span class="count" data-to="11">11</span></span><span class="stat-l">Released methods</span></li><li class="reveal"><span class="stat"><span class="count" data-to="5">5</span></span><span class="stat-l">Controlled pairs</span></li><li class="reveal"><span class="stat"><span class="count" data-to="18">18</span></span><span class="stat-l">Instruction wordings</span></li><li class="reveal"><span class="stat"><span class="count" data-to="612">612</span></span><span class="stat-l">Double-annotated replies</span></li></ul></div></div>
+<main>
+<section id="abstract" class="reveal"><h2>Abstract</h2><p class="abstract">Post-training methods for video LLMs are judged by their gain over a base model, and careful comparisons run both models under one evaluation protocol. In video temporal grounding (VTG), a shared protocol can still mislead. Across eleven released checkpoints, moving both models from the method&#x27;s protocol to a common one changes the gain by more than ten R@0.5 points for seven. Controlled experiments separate two causes. Implementation errors in widely used libraries corrupt the time a model assigns to each frame. Both models can then score below a predictor that never sees the video, yet still answer in the requested format with a plausible gain. Valid choices can also favour one model. Training one base with each input order shows that a shared order rewards the model trained with it, and a shared parser can read one model&#x27;s answers better. A synthetic timing check detects the clock errors, and averaging over reworded instructions reduces dependence on one template. Averaged over wordings, one small published gain turns negative on the full Charades-STA test set, and another turns negative without the frame times its method adds to the prompt. We recommend reporting each gain with its range across wordings.</p></section>
+<section id="findings"><h2>Findings</h2><article class="finding reveal"><span class="kicker">Finding 01</span><h3>Released gains move with the protocol</h3><p>For seven of eleven checkpoints, changing the protocol moves the measured gain by over ten points. The median absolute change is 12.4 points.</p><figure class="card"><button type="button" class="zoom" aria-label="Enlarge Figure 3"><img src="static/images/released.png" alt="Figure 3. Each line follows one method and its base from the method’s protocol to the shared reference on Charades-STA."></button><figcaption>Figure 3. Each line follows one method and its base from the method’s protocol to the shared reference on Charades-STA.</figcaption></figure></article><article class="finding reveal"><span class="kicker">Finding 02</span><h3>A plausible gain can hide a library clock error</h3><p>The model needs to know how much time passes between frames. A red segment at a known time exposes errors in the sampling metadata or the time index.</p><figure class="card"><button type="button" class="zoom" aria-label="Enlarge Figure 4"><img src="static/images/clock.png" alt="Figure 4. A clock error shifts the predicted event. The midpoint ratio detects the shift, and a floating-point time step repairs it."></button><figcaption>Figure 4. A clock error shifts the predicted event. The midpoint ratio detects the shift, and a floating-point time step repairs it.</figcaption></figure></article><article class="finding reveal"><span class="kicker">Finding 03</span><h3>Valid choices can reward one model</h3><p>Training the same base with different input orders changes which order it handles best. Even with identical replies, changing the parser can reverse the sign of the gain.</p><figure class="card"><button type="button" class="zoom" aria-label="Enlarge Figure 5"><img src="static/images/rewards.png" alt="Figure 5. Video-first and query-first results by training order, alongside a human audit of parser decisions."></button><figcaption>Figure 5. Video-first and query-first results by training order, alongside a human audit of parser decisions.</figcaption></figure></article><article class="finding reveal"><span class="kicker">Finding 04</span><h3>Averaging over wordings reduces disagreement</h3><p>Two groups of nine templates disagree by about one to two points at the 90th percentile. Individual wordings can still disagree in sign. Report their range alongside the mean.</p><figure class="card"><button type="button" class="zoom" aria-label="Enlarge Figure 6"><img src="static/images/precision.png" alt="Figure 6. Reference gains, disagreement across disjoint groups and the full-test results for TVG-R1 and TimeLens-7B."></button><figcaption>Figure 6. Reference gains, disagreement across disjoint groups and the full-test results for TVG-R1 and TimeLens-7B.</figcaption></figure></article></section>
+<section id="procedure"><span class="kicker">Table 2</span><h2>Reporting a gain</h2>
+<div class="tablewrap"><table><thead><tr><th scope="col">Do</th><th scope="col">Report</th></tr></thead><tbody>
+<tr><td><strong>C1 Pair.</strong> Run base and method together with one library, frame budget and parser. Never copy a base score.</td><td>Paired gain with a 95% interval over videos.</td></tr>
+<tr><td><strong>C2 Clock.</strong> Pass video metadata and run the timing check against a correct library, at 2&nbsp;fps and at a fractional rate.</td><td>Library versions and the verdict of the check.</td></tr>
+<tr><td><strong>C3 Presentation.</strong> Give both models one order, video first unless order is studied. Audit the parser on each new model.</td><td>Order, parser version and each model's strict parse rate.</td></tr>
+<tr><td><strong>C4 Templates.</strong> Average over several templates, some that neither model was trained with. If the method adds an input or a reasoning step, report the gain with and without it.</td><td>Mean gain with its interval, range over templates, group disagreement.</td></tr>
+</tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th scope="col">If the result is</th><th scope="col">Read it as</th></tr></thead><tbody>
+<tr><td>(i) One sign across templates, interval of the mean excludes zero</td><td>a gain under this protocol.</td></tr>
+<tr><td>(ii) Interval excludes zero, templates disagree in sign</td><td>a sign that depends on wording. Report mean and range.</td></tr>
+<tr><td>(iii) Smaller than the group disagreement</td><td>a range, not a point estimate.</td></tr>
+<tr><td>(iv) Changes when only the order or the parser changes</td><td>partly a reward for the model trained for that choice.</td></tr>
+</tbody></table></div>
+</section>
+<section id="models"><h2>Released models</h2><p>Each checkpoint is a full fine-tune of Qwen2.5-VL-7B-Instruct. For the control, the model answered STAR questions about interactions in Charades videos.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Checkpoint</th><th scope="col">Training objective</th><th scope="col">Input order</th><th scope="col">Seed</th></tr></thead><tbody>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-vf-s1">whose-gain-qwen7b-sft-vf-s1</a></td><td>SFT</td><td>Video first</td><td>1</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-vf-s2">whose-gain-qwen7b-sft-vf-s2</a></td><td>SFT</td><td>Video first</td><td>2</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-vf-s3">whose-gain-qwen7b-sft-vf-s3</a></td><td>SFT</td><td>Video first</td><td>3</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-qf-s1">whose-gain-qwen7b-sft-qf-s1</a></td><td>SFT</td><td>Query first</td><td>1</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-qf-s2">whose-gain-qwen7b-sft-qf-s2</a></td><td>SFT</td><td>Query first</td><td>2</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-qf-s3">whose-gain-qwen7b-sft-qf-s3</a></td><td>SFT</td><td>Query first</td><td>3</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-mix-s1">whose-gain-qwen7b-sft-mix-s1</a></td><td>SFT</td><td>Mixed</td><td>1</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-mix-s2">whose-gain-qwen7b-sft-mix-s2</a></td><td>SFT</td><td>Mixed</td><td>2</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sft-mix-s3">whose-gain-qwen7b-sft-mix-s3</a></td><td>SFT</td><td>Mixed</td><td>3</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-vf-s1">whose-gain-qwen7b-grpo-vf-s1</a></td><td>GRPO</td><td>Video first</td><td>1</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-vf-s2">whose-gain-qwen7b-grpo-vf-s2</a></td><td>GRPO</td><td>Video first</td><td>2</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-vf-s3">whose-gain-qwen7b-grpo-vf-s3</a></td><td>GRPO</td><td>Video first</td><td>3</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-qf-s1">whose-gain-qwen7b-grpo-qf-s1</a></td><td>GRPO</td><td>Query first</td><td>1</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-qf-s2">whose-gain-qwen7b-grpo-qf-s2</a></td><td>GRPO</td><td>Query first</td><td>2</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-qf-s3">whose-gain-qwen7b-grpo-qf-s3</a></td><td>GRPO</td><td>Query first</td><td>3</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-mix-s1">whose-gain-qwen7b-grpo-mix-s1</a></td><td>GRPO</td><td>Mixed</td><td>1</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-mix-s2">whose-gain-qwen7b-grpo-mix-s2</a></td><td>GRPO</td><td>Mixed</td><td>2</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-grpo-mix-s3">whose-gain-qwen7b-grpo-mix-s3</a></td><td>GRPO</td><td>Mixed</td><td>3</td></tr>
+<tr><td><a href="https://huggingface.co/jinzijie-bupt/whose-gain-qwen7b-sftqa-vf-s1">whose-gain-qwen7b-sftqa-vf-s1</a></td><td>SFT on STAR QA (control)</td><td>Video first</td><td>1</td></tr>
+</tbody></table></div>
+</section>
+<section id="bibtex-sec"><h2>BibTeX</h2><div class="bib"><button type="button" class="copy" id="copy-bib"><span>Copy</span></button>
+<pre id="bibtex">@article{jin2026whose,
+  title={Whose Gain Is It? Separating Protocol from Method in Video Temporal Grounding},
+  author={Jin, Zijie and Zhao, Shuai and Tao, Haoran and Huang, Chaomin},
+  journal={arXiv preprint},
+  year={2026}
+}</pre></div></section>
+<footer><p><a href="mailto:jinzijie@bupt.edu.cn">jinzijie@bupt.edu.cn</a> · <a href="mailto:zhaoshuaiby@bupt.edu.cn">zhaoshuaiby@bupt.edu.cn</a></p></footer>
+</main>
+<dialog id="lightbox" class="lightbox" aria-label="Enlarged paper figure"><button class="lb-close" id="lb-close" aria-label="Close">✕</button><img id="lb-img" alt=""><p id="lb-cap" class="lb-cap"></p></dialog>
+</body></html>

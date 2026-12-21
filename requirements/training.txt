@@ -1,0 +1,9 @@
+trl
+deepspeed
+flash-attn
+accelerate
+transformers
+torch
+qwen-vl-utils
+decord
+opencv-python

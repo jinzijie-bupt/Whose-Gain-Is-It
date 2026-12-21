@@ -1,0 +1,6 @@
+lmms-eval==0.7.3
+transformers==5.17.0
+torch==2.14.0
+qwen-vl-utils
+decord
+opencv-python

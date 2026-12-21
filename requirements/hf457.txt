@@ -1,0 +1,6 @@
+transformers==4.57.6
+torch==2.8.0
+accelerate==1.6.0
+qwen-vl-utils
+decord
+opencv-python

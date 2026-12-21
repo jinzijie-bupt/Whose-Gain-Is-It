@@ -1,0 +1,109 @@
+{
+  "reference": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event.\n\nProvide the start and end times (in seconds, precise to two decimal places) in the format \"start time to end time\" within the <answer> </answer> tags. For example: \"12.54 to 17.83\".",
+    "fmt": "a_to_b",
+    "mnt": 128
+  },
+  "W1": {
+    "text": "Find the part of the video in which the following event takes place: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "W2": {
+    "text": "Event description: \"{q}\"\nIdentify the segment of the video that shows this event.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "W3": {
+    "text": "Watch the video and determine the time span during which this action happens: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "W4": {
+    "text": "Which stretch of the video does the following description refer to? \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "W5": {
+    "text": "Your task is temporal localization: locate the moment described below in the video.\nDescription: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "W6": {
+    "text": "The sentence \"{q}\" describes something that happens in this clip. Tell me where in the clip it happens.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "W7": {
+    "text": "Locate the event \"{q}\" in this video.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W8": {
+    "text": "Here is a description of something that happens in the video: \"{q}\"\nWhen does it happen?\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W9": {
+    "text": "At what point in the video does this occur: \"{q}\"?\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W10": {
+    "text": "Look through the video and find when the following is shown: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W11": {
+    "text": "Query: \"{q}\"\nReturn the time interval of the video that matches the query.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W12": {
+    "text": "Someone described a moment from this video as \"{q}\". Find that moment.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W13": {
+    "text": "Determine when in the video the following takes place: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W14": {
+    "text": "In this video, when can we see the following? \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W15": {
+    "text": "Temporal grounding task. Sentence: \"{q}\"\nFind the segment of the video that the sentence describes.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W16": {
+    "text": "Please identify the beginning and the end of the event \"{q}\" in the video.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W17": {
+    "text": "The video contains the event \"{q}\". Give the time span in which it occurs.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "W18": {
+    "text": "Find the clip boundaries for this action: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  }
+}

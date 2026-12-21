@@ -1,0 +1,168 @@
+{
+  "tvgr1_own": {
+    "text": "You FIRST think about the reasoning process in the mind and finally determine the precise time period related to the query. The reasoning process MUST BE enclosed within <think> </think> tags. The specific time period MUST BE in the format [start time, end time] in seconds enclosed within <time> </time> tags. For example, <think>the reasoning process</think> <time>[5.2, 10.4]</time>. Now I give you the query: '{q}'. ",
+    "fmt": "time_tag",
+    "mnt": 2048,
+    "qclean": "timelens",
+    "system": "You are a helpful assistant."
+  },
+  "taro_own": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event.\n\nOutput your thought process within the <think> </think> tags, including analysis with either specific time ranges (xx.xx to xx.xx) in <timestep> </timestep> tags.\n\nThen, provide the start and end times (in seconds, precise to two decimal places) in the format \"start time to end time\" within the <answer> </answer> tags. For example:\n\n<think>\nI need to find the specific moment a person eats from a box.\nFrom 0.0s to 5.2s, a person is holding a box of food and talking to the camera, but they are not eating yet.\nFrom 5.3s to 8.1s, the person opens the box and looks inside. Still no eating action.\nAt 8.2s, the person picks up a piece of food from the box.\nFrom 8.5s to 12.4s, the person puts the food in their mouth and chews while holding the box. This clearly matches \"eating from a box.\"\nFrom 12.5s to 15.0s, the person puts the box down and wipes their mouth. The action has ended.\nTherefore, the relevant segment starts when the food approaches the mouth and ends when the chewing action concludes or the box is lowered.\n</think>\n<answer>\n8.50s to 12.40s\n</answer>",
+    "fmt": "a_to_b_s",
+    "mnt": 1024
+  },
+  "museg_own": {
+    "text": "Please find the visual event described by a sentence in the video, determining its starting and ending times. Now I will give you the textual sentence: {q} First, output reasoning process in <think> </think> tags. The reasoning process must REFER TO SPECIFIC TIMESTAMPS TO TELL WHERE YOU GET THE INFORMATION FROM THE VIDEO. Then summarize your reasoning process above and output selected segments like \"<answer>X.XX-X.XX</answer>\", where \"X\" denotes arabic numbers. If there are multiple segments, separate them with spaces like \"<answer>X.XX-X.XX X.XX-X.XX</answer>\". Your output format should be like \"<think>...</think><answer>...</answer>\".",
+    "fmt": "a_dash_b",
+    "mnt": 512
+  },
+  "vcr15_own": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event.\n\nProvide the start and end times (in seconds, precise to two decimal places) in the format of [(s1, e1), (s2, e2), ...] within the <answer> </answer> tags. For example: <answer>[(12.54, 17.83)]</answer>",
+    "fmt": "tuples",
+    "mnt": 2048
+  },
+  "videoauto_boxed_own": {
+    "text": "Locate the start and end timestamps of the video segment corresponding to the description: {q} Please provide the start and end timestamps (in seconds, precise to one decimal places) in the format \\boxed{[start, end]}.",
+    "fmt": "boxed_bracket",
+    "mnt": 4096,
+    "system": "You are a helpful assistant.\nFIRST: Output your initial answer inside the first \\boxed{...} without any analysis or explanations. If you cannot determine the answer without reasoning, output \\boxed{Let's analyze the problem step by step.} instead.\nTHEN: Think through the reasoning as an internal monologue enclosed within <think>...</think>.\nAT LAST: Output the final answer again inside \\boxed{...}. If you believe the previous answer was correct, repeat it; otherwise, correct it.\nOutput format: \\boxed{...}<think>...</think>\\boxed{...}\n"
+  },
+  "videossr_own": {
+    "text": "Please find the visual event described by a sentence in the video, determining its starting and ending times. The format should be: 'The event happens in the start time - end time'. For example, The event 'person turn a light on' happens in the 24.3 - 30.4 seonds. Now I will give you the textual sentence: {q} Please return its start time and end time.",
+    "fmt": "a_dash_b",
+    "mnt": 128
+  },
+  "onethinker_own": {
+    "text": "Give the query: '{q}', when does the described content occur in the video?\nPlease answer this question based on the visual content.Provide your thinking process between the <think> and </think> tags, and then give your final answer between the <answer> and </answer> tags.At the end, you must output the final answer in the format:\n<answer><your_answer_here></answer>\nPlease provide only the time span in seconds as JSON within the <answer>...</answer> tags.\nExample:\n<answer>{\"time\": [12.3, 25.7]}</answer>",
+    "fmt": "json_time",
+    "mnt": 8192
+  },
+  "timelens7b_own": {
+    "text": "You are given a video with multiple frames. The numbers before each video frame indicate its sampling timestamp (in seconds). Please find the visual event described by the sentence '{q}', determining its starting and ending times. The format should be: 'The event happens in <start time> - <end time> seconds'.",
+    "fmt": "a_dash_b",
+    "mnt": 512,
+    "qclean": "timelens"
+  },
+  "omnivtg_own": {
+    "text": "You are given a video as a sequence of interleaved timestamps and frames. Locate the precise timestamps for the event: \"{q}\".\n\nUse a coarse-to-fine reasoning: first state the broad segment where related content may occur, then refine to localize the specific query. Every reasoning step must include timestamps in the form xx.x seconds.\n\nWrap the step-by-step reasoning in <think>...</think>. After that, output only the final answer in this exact format inside <answer>...</answer>: From start_time seconds to end_time seconds\nFor example:\n<think>\nFor the query \"a woman opens the door\", I find that the woman appears in the video from 12.5 seconds to 20.0 seconds. Zooming in further, she opens the door from 14.2 seconds to 14.7 seconds.\n</think>\n<answer>\nFrom 14.2 seconds to 14.7 seconds\n</answer>",
+    "fmt": "from_to_sec",
+    "mnt": 512
+  },
+  "pw_w1": {
+    "text": "Find the part of the video in which the following event takes place: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "pw_w2": {
+    "text": "Event description: \"{q}\"\nIdentify the segment of the video that shows this event.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "pw_w3": {
+    "text": "Watch the video and determine the time span during which this action happens: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "pw_w4": {
+    "text": "Which stretch of the video does the following description refer to? \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "pw_w5": {
+    "text": "Your task is temporal localization: locate the moment described below in the video.\nDescription: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "pw_w6": {
+    "text": "The sentence \"{q}\" describes something that happens in this clip. Tell me where in the clip it happens.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "pw_fdash": {
+    "text": "Find the part of the video in which the following event takes place: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start - end\" inside <answer> </answer> tags.",
+    "fmt": "a_dash_b",
+    "mnt": 2048
+  },
+  "pw_fmmss": {
+    "text": "Find the part of the video in which the following event takes place: \"{q}\"\nAnswer with the start and end time in minutes and seconds, written as \"mm:ss to mm:ss\" inside <answer> </answer> tags.",
+    "fmt": "mmss",
+    "mnt": 2048
+  },
+  "pw_rthink": {
+    "text": "Find the part of the video in which the following event takes place: \"{q}\"\nThink step by step before answering, and write your reasoning inside <think> </think> tags.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "pe4_w7": {
+    "text": "Locate the event \"{q}\" in this video.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w8": {
+    "text": "Here is a description of something that happens in the video: \"{q}\"\nWhen does it happen?\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w9": {
+    "text": "At what point in the video does this occur: \"{q}\"?\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w10": {
+    "text": "Look through the video and find when the following is shown: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w11": {
+    "text": "Query: \"{q}\"\nReturn the time interval of the video that matches the query.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w12": {
+    "text": "Someone described a moment from this video as \"{q}\". Find that moment.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w13": {
+    "text": "Determine when in the video the following takes place: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w14": {
+    "text": "In this video, when can we see the following? \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w15": {
+    "text": "Temporal grounding task. Sentence: \"{q}\"\nFind the segment of the video that the sentence describes.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w16": {
+    "text": "Please identify the beginning and the end of the event \"{q}\" in the video.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w17": {
+    "text": "The video contains the event \"{q}\". Give the time span in which it occurs.\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  },
+  "pe4_w18": {
+    "text": "Find the clip boundaries for this action: \"{q}\"\nAnswer with the start and end time in seconds, written as \"start to end\" inside <answer> </answer> tags.",
+    "fmt": "a_to_b",
+    "mnt": 2048,
+    "provenance": "written after the analysis"
+  }
+}

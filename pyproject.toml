@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vtg-protocol"
+version = "1.0.0"
+description = "Paired evaluation of video temporal grounding"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+download = ["huggingface_hub"]
+test = ["pytest"]
+video = ["opencv-python", "numpy"]
+
+[project.scripts]
+vtg-protocol = "vtg_protocol.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["vtg_protocol*"]
+
+[tool.setuptools.package-data]
+vtg_protocol = ["*.json", "_generation/*.json"]

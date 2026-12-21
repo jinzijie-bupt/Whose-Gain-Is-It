@@ -8,7 +8,7 @@
 
 [![Homepage](https://img.shields.io/badge/Homepage-Project-1b7034)](https://jinzijie-bupt.github.io/Whose-Gain-Is-It/)
 [![arXiv](https://img.shields.io/badge/arXiv-preprint-b31b1b)](https://jinzijie-bupt.github.io/Whose-Gain-Is-It/#abstract)
-[![Hugging Face Models](https://img.shields.io/badge/Hugging%20Face-Models-ffcc4d)](https://huggingface.co/jinzijie-bupt)
+[![Hugging Face Models](https://img.shields.io/badge/Hugging%20Face-Models-ffcc4d)](https://huggingface.co/collections/jinzijie-bupt/whose-gain-is-it-6b292ec7fb5d0fa5a1d0fdca)
 [![Hugging Face Data](https://img.shields.io/badge/Hugging%20Face-Data-ffcc4d)](https://huggingface.co/datasets/jinzijie-bupt/Whose-Gain-Is-It)
 
 <p align="center"><img src="docs/static/images/teaser.png" width="540" alt="Without metadata both models fall below a blind span. Presenting the query first inflates the measured gain from 4.8 to 28.8 points."></p>

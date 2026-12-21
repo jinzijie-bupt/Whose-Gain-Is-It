@@ -14,7 +14,7 @@ def main():
     args = p.parse_args()
     if args.download:
         from huggingface_hub import snapshot_download
-        root = Path(snapshot_download(repo_id="jinzijie-bupt/Whose-Gain-Is-It", repo_type="dataset"))
+        root = Path(snapshot_download(repo_id="jinzijie-bupt/Whose-Gain-Is-It", repo_type="dataset", local_dir="hf_data"))
     else:
         root = args.data_dir.resolve()
     if not (root / "data/predictions/cells.csv").is_file():

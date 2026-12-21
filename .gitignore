@@ -9,4 +9,5 @@ data/
 *.jsonl*
 *.safetensors
 timing_out/
+hf_data/
 .env

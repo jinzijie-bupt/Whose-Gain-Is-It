@@ -1,0 +1,12 @@
+checkpoint,revision,template,order
+Qwen2.5-VL-7B-Instruct,cc594898137f,qwen25_cookbook,Q
+Qwen2.5-VL-3B-Instruct,66285546d2b8,qwen25_cookbook,Q
+TimeZero-Charades-7B,702a8165e427,tz_official,Q
+Time-R1-7B,9cdff40f6253,timer1_r1_nothink,V
+VideoChat-R1_7B,2958248bf751,tz_official,Q
+MiMo-VL-7B-SFT,6c465f8ec7d7,mimo_boxed,V
+MiMo-VL-7B-RL,460c34be0c6c,mimo_boxed,V
+Qwen3-VL-8B-Instruct,0c351dd01ed8,qwen3_report,V
+Qwen3-VL-4B-Instruct,ebb281ec70b0,qwen3_report,V
+TimeLens-8B,5557f14bfad6,timelens,V
+LLaVA-Video-7B-Qwen2-hf,dd870444ff8b,lmms_eval,V

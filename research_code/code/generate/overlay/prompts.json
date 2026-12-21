@@ -1,0 +1,69 @@
+{
+  "timer1_default": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event.\n\nProvide the start and end times (in seconds, precise to two decimal places) in the format \"start time to end time\" within the <answer> </answer> tags. For example: \"12.54 to 17.83\".",
+    "fmt": "a_to_b",
+    "mnt": 128
+  },
+  "timer1_r1": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event.\n\nOutput your thought process within the <think> </think> tags, including analysis with either specific time ranges (xx.xx to xx.xx) in <timestep> </timestep> tags.\n\nThen, provide the start and end times (in seconds, precise to two decimal places) in the format \"start time to end time\" within the <answer> </answer> tags. For example: \"12.54 to 17.83\".",
+    "fmt": "a_to_b",
+    "mnt": 1024
+  },
+  "timer1_r1_nothink": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event.\n\nOutput your thought process within the <think> </think> tags, including analysis with either specific time ranges (xx.xx to xx.xx) in <timestep> </timestep> tags.\n\nThen, provide the start and end times (in seconds, precise to two decimal places) in the format \"start time to end time\" within the <answer> </answer> tags. For example: \"12.54 to 17.83\".",
+    "assistant_prefix": "<think>\n</think>\n",
+    "fmt": "a_to_b",
+    "mnt": 1024
+  },
+  "tz_official": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event.\n\nOutput your thought process within the <think> </think> tags, including analysis with either specific timestamps (xx.xx) or time ranges (xx.xx to xx.xx) in <timestep> </timestep> tags.\n\nThen, provide the start and end times (in seconds, precise to two decimal places) in the format \"start time to end time\" within the <answer> </answer> tags. For example: \"12.54 to 17.83\".",
+    "fmt": "a_to_b",
+    "mnt": 2048
+  },
+  "vchat": {
+    "text": "To accurately pinpoint the event \"{q}\" in the video, determine the precise time period of the event. Provide the start and end times (in seconds, precise to two decimal places) in the format of [(s1, e1), (s2, e2), ...] within the <answer> </answer> tags. For example: <answer>[(12.54, 17.83)]</answer>",
+    "fmt": "tuples",
+    "mnt": 128
+  },
+  "lmms_eval": {
+    "text": "Please find the visual event described by a sentence in the video, determining its starting and ending times. The format should be: 'The event happens in the start time - end time'. For example, The event 'person turn a light on' happens in the 24.3 - 30.4 seonds. Now I will give you the textual sentence: {q}. Please return its start time and end time.",
+    "fmt": "a_dash_b",
+    "mnt": 50
+  },
+  "timelens": {
+    "text": "Please find the visual event described by the sentence '{q}', determining its starting and ending times. The format should be: 'The event happens in <start time> - <end time> seconds'.",
+    "fmt": "a_dash_b",
+    "mnt": 512,
+    "qclean": "timelens"
+  },
+  "qwen3_report": {
+    "text": "Give you a textual query: {q}\nWhen does the described content occur in the video?\nPlease return the timestamp in seconds.",
+    "fmt": "free",
+    "mnt": 128
+  },
+  "qwen25_cookbook": {
+    "text": "Give the query: '{q}', when does the described content occur in the video? Use ‘mm:ss.ff’ as time format.",
+    "fmt": "mmss",
+    "mnt": 2048
+  },
+  "videoauto": {
+    "text": "Locate the start and end timestamps of the video segment corresponding to the description: {q} Please provide the start and end timestamps (in seconds, precise to one decimal places) in the format [start, end].",
+    "fmt": "bracket",
+    "mnt": 512
+  },
+  "mimo_boxed": {
+    "text": "Locate the start and end timestamps of the video segment corresponding to the description: {q}. The answer should be in the format [mm:ss, mm:ss] and placed in \\boxed{}.",
+    "fmt": "boxed_mmss",
+    "mnt": 16384
+  },
+  "neutral": {
+    "text": "When does the following event happen in the video: \"{q}\"? Answer with the start and end time in seconds, in the format \"start to end\".",
+    "fmt": "a_to_b",
+    "mnt": 128
+  },
+  "tempura_vtg": {
+    "text": "You are a highly capable AI assistant trained to analyze video content and accurately identify the relevant time intervals in response to natural language queries.\n\n            ### **Task Description**\n            Your goal is to perform **video temporal grounding** by identifying the start and end timestamps in a video that match a given user query.\n\n            ### **Guidelines**\n            1. **Comprehend Video Content**: Analyze the sequence of frames to understand the event described in the query.\n            2. **Understand Temporal Dynamics**: Consider motion, object interactions, and scene transitions to determine when the event occurs.\n            3. **Handle Multiple Occurrences**: The same query may appear **multiple times** throughout the video. Identify and return all relevant time intervals.\n            4. **Output Format**: Provide the results in **JSON format** as specified below.\n\n            ### **Expected Output JSON Format**\n            { \"query\": \"<user query>\", \"relevant_windows\": [ [<start time>, <end time>], [<start time>, <end time>], ... ] }\n            User Query: {q}\n            ",
+    "fmt": "json_windows",
+    "mnt": 512
+  }
+}

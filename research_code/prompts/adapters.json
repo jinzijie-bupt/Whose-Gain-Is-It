@@ -1,0 +1,68 @@
+{
+  "TVG-R1": {
+    "base": "Qwen2.5-VL-7B",
+    "backend": "hf",
+    "flags": "--prompt tvgr1_own --order video_first --fps 2 --max-frames 128 --min-pixels 25088 --total-pixels 19267584 --max-pixels 100352 --video-meta omit --max-new-tokens 2048",
+    "script": "vtg_gen_rb.py"
+  },
+  "TaRO-7B": {
+    "base": "Qwen2.5-VL-7B",
+    "backend": "vllm",
+    "flags": "--prompt taro_own --order video_first --fps 2 --total-tokens 4096 --min-tokens 4 --max-frames 1024 --video-meta pass --repetition-penalty 1.05 --max-model-len 16384 --max-new-tokens 1024",
+    "script": "vtg_gen_rb.py"
+  },
+  "MUSEG-7B": {
+    "base": "Qwen2.5-VL-7B",
+    "backend": "vllm",
+    "flags": "--prompt museg_own --order video_first --fps 2 --total-pixels 2809856 --min-pixels 12544 --max-frames 768 --video-meta omit --max-new-tokens 512",
+    "script": "vtg_gen_rb.py"
+  },
+  "VideoChat-R1.5": {
+    "base": "Qwen2.5-VL-7B",
+    "backend": "hf",
+    "flags": "--prompt vcr15_own --order text_first --fps 2 --total-pixels 2809856 --min-pixels 12544 --max-frames 768 --video-meta omit --max-new-tokens 2048",
+    "script": "vtg_gen_rb.py"
+  },
+  "EvoGround": {
+    "base": "Qwen2.5-VL-7B",
+    "backend": "vllm",
+    "flags": "--prompt timer1_r1_nothink --order video_first --fps 2 --total-pixels 2809856 --min-pixels 12544 --max-frames 768 --video-meta omit --max-new-tokens 200",
+    "script": "vtg_gen_rb.py"
+  },
+  "VideoAuto-R1": {
+    "base": "Qwen2.5-VL-7B",
+    "backend": "hf",
+    "flags": "--prompt videoauto_boxed_own --order video_first --fps 2 --max-frames 256 --min-pixels 12544 --max-pixels 602112 --total-pixels 12845056 --video-meta omit --max-new-tokens 4096",
+    "script": "vtg_gen_rb.py"
+  },
+  "TaRO-8B": {
+    "base": "Qwen3-VL-8B",
+    "backend": "vllm",
+    "flags": "--prompt taro_own --order video_first --fps 2 --total-tokens 4096 --min-tokens 4 --max-frames 1024 --repetition-penalty 1.05 --max-model-len 16384 --max-new-tokens 1024",
+    "script": "vtg_gen_rb.py"
+  },
+  "VideoSSR-8B": {
+    "base": "Qwen3-VL-8B",
+    "backend": "hf",
+    "flags": "--prompt videossr_own --order video_first --fps 2 --max-frames 32 --max-pixels 262144 --min-pixels 16384 --total-pixels 0 --max-new-tokens 128",
+    "script": "vtg_gen_rb.py"
+  },
+  "OneThinker-8B": {
+    "base": "Qwen3-VL-8B",
+    "backend": "vllm",
+    "flags": "--prompt onethinker_own --order video_first --fps 2 --max-frames 128 --max-pixels 262144 --total-pixels 0 --min-pixels 0 --max-model-len 24576 --max-new-tokens 8192",
+    "script": "vtg_gen_rb.py"
+  },
+  "TimeLens2-8B": {
+    "base": "Qwen3-VL-8B",
+    "backend": "hf",
+    "flags": "--prompt timelens --order video_first --fps 4 --max-frames 2048 --min-pixels 1024 --max-pixels 409600 --total-pixels 131072000 --max-new-tokens 4096",
+    "script": "vtg_gen_rb.py"
+  },
+  "TimeLens-7B": {
+    "base": "Qwen2.5-VL-7B",
+    "backend": "hf",
+    "flags": "--mode tl7 --prompt timelens7b_own --order video_first --fps 2 --min-tokens 64 --total-tokens 14336 --max-new-tokens 512",
+    "script": "vtg_gen_tl7.py"
+  }
+}

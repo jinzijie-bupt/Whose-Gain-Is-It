@@ -7,7 +7,7 @@
 [jinzijie@bupt.edu.cn](mailto:jinzijie@bupt.edu.cn) · [zhaoshuaiby@bupt.edu.cn](mailto:zhaoshuaiby@bupt.edu.cn)
 
 [![Homepage](https://img.shields.io/badge/Homepage-Project-1b7034)](https://jinzijie-bupt.github.io/Whose-Gain-Is-It/)
-[![arXiv](https://img.shields.io/badge/arXiv-preprint-b31b1b)](https://jinzijie-bupt.github.io/Whose-Gain-Is-It/#abstract)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.34834-b31b1b)](https://arxiv.org/abs/2612.34834)
 [![Hugging Face Models](https://img.shields.io/badge/Hugging%20Face-Models-ffcc4d)](https://huggingface.co/collections/jinzijie-bupt/whose-gain-is-it-6b292ec7fb5d0fa5a1d0fdca)
 [![Hugging Face Data](https://img.shields.io/badge/Hugging%20Face-Data-ffcc4d)](https://huggingface.co/datasets/jinzijie-bupt/Whose-Gain-Is-It)
 
@@ -175,7 +175,7 @@ The following links identify the eleven released checkpoints. The archived evalu
 @article{jin2026whose,
   title={Whose Gain Is It? Separating Protocol from Method in Video Temporal Grounding},
   author={Jin, Zijie and Zhao, Shuai and Tao, Haoran and Huang, Chaomin},
-  journal={arXiv preprint},
+  journal={arXiv preprint arXiv:2612.34834},
   year={2026}
 }
 ```
